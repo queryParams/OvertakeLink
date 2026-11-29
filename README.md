@@ -105,6 +105,9 @@ from the file (more in [Privacy](PRIVACY.md)).
   GAP Smart Tool over Wi-Fi quality has its own setting, “Picture quality in GAP Smart Tool”: 1080p (as on the screen,
   the default), 720p or 480p; the new one takes effect the next time GAP Smart Tool connects, right away after “Stop” →
   “Turn on”.
+- Android Auto icons and text too large — lower “Android Auto scale” in the settings: from 100% (as before) down to
+  50% in 5% steps. Lower means smaller, and more fits on the screen. One setting for both the cable and GAP Smart Tool;
+  the new one takes effect the next time it connects.
 
 **Tested:** Xiaomi 14 Ultra (Android 15, HyperOS) + Geely Atlas Pro 2023; Android 11 and 15 emulators with a
 head unit simulator. Other combinations — please report how it went.
