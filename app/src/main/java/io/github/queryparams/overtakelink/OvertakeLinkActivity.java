@@ -27,6 +27,7 @@ import android.widget.Button;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
+import android.widget.SeekBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -666,6 +667,7 @@ public final class OvertakeLinkActivity extends Activity {
         output.addView(button(getString(R.string.ol_output_usb), !gap, v -> setOutput(GapService.OUTPUT_USB)));
         output.addView(button(getString(R.string.ol_output_gap), gap, v -> setOutput(GapService.OUTPUT_GAP)));
         content.addView(output, cardLp());
+        content.addView(interfaceSize(), cardLp());
 
         if (gap) {
             // В GAP картинка всегда прямая: «Совместимого» нет, качество — своё, кабельное не трогаем.
@@ -710,6 +712,43 @@ public final class OvertakeLinkActivity extends Activity {
             startService(new Intent(this, GapService.class).setAction(GapService.ACTION_STOP));
         }
         render();
+    }
+
+    /** «Масштаб Android Auto»: 50–100 % шагом 5, 100 % — как было; сохраняется при каждом изменении. */
+    private LinearLayout interfaceSize() {
+        LinearLayout card = card();
+        card.addView(text(getString(R.string.ol_aa_size_title), 16, TEXT, true));
+        TextView value = text(sizeLabel(AaScale.percent(this)), 14, TEXT, false);
+        card.addView(value);
+        SeekBar bar = new SeekBar(this);
+        bar.setMax((AaScale.MAX - AaScale.MIN) / AaScale.STEP);
+        bar.setProgress((AaScale.percent(this) - AaScale.MIN) / AaScale.STEP);
+        bar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+            @Override
+            public void onProgressChanged(SeekBar sb, int p, boolean fromUser) {
+                int pct = AaScale.MIN + p * AaScale.STEP;
+                value.setText(sizeLabel(pct));
+                if (fromUser) {
+                    getSharedPreferences("overtakelink", MODE_PRIVATE).edit().putInt(AaScale.PREF, pct).apply();
+                }
+            }
+
+            @Override
+            public void onStartTrackingTouch(SeekBar sb) {
+            }
+
+            @Override
+            public void onStopTrackingTouch(SeekBar sb) {
+                EventLog.add("Масштаб Android Auto: " + AaScale.percent(OvertakeLinkActivity.this) + " %");
+            }
+        });
+        card.addView(bar);
+        card.addView(text(getString(R.string.ol_aa_size_hint), 12, MUTED, false));
+        return card;
+    }
+
+    private String sizeLabel(int pct) {
+        return pct >= AaScale.MAX ? getString(R.string.ol_aa_size_default) : getString(R.string.ol_aa_size_value, pct);
     }
 
     private void setGapVideo(String mode) {

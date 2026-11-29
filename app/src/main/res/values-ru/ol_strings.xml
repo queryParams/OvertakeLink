@@ -104,6 +104,10 @@
     <string name="ol_gap_video_720">720p — мягче, легче для ГУ</string>
     <string name="ol_gap_video_480">480p — запасной</string>
     <string name="ol_gap_video_hint">Экран Android Auto мелькает или рвётся — попробуйте 720p, затем 480p. Применяется при следующем подключении GAP Smart Tool, сразу — «Остановить» → «Включить».</string>
+    <string name="ol_aa_size_title">Масштаб Android Auto</string>
+    <string name="ol_aa_size_default">100 % — как было</string>
+    <string name="ol_aa_size_value">%1$d %%</string>
+    <string name="ol_aa_size_hint">Меньше — значки и текст мельче, на экран помещается больше. Одна настройка и для GAP Smart Tool, и для кабеля. Применяется при следующем подключении.</string>
 
     <string name="ol_save_log">Сохранить лог</string>
     <string name="ol_saved">Сохранено: %1$s</string>

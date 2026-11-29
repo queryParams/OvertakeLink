@@ -129,6 +129,13 @@ internal class ServiceDiscoveryResponse(context: Context, audioConfig: AudioSess
                         HeadUnitScreenConfig.getNegotiatedHeight() - phoneHeightMargin,
                         HeadUnitScreenConfig.getPixelAspectRatioE4()
                     ))
+                    // OvertakeLink: «Масштаб Android Auto» — процент от плотности, решённой для этого вывода; один на
+                    // основной и запасной профили.
+                    val scalePercent = io.github.queryparams.overtakelink.AaScale.percent(context)
+                    val announcedDensity = io.github.queryparams.overtakelink.AaScale.apply(scalePercent, densityDecision.announced)
+                    if (announcedDensity != densityDecision.announced) {
+                        AppLog.i("[ServiceDiscovery] Scale $scalePercent%: density $announcedDensity")
+                    }
                     AppLog.i("[ServiceDiscovery] PixelAspectRatioE4 is: ${HeadUnitScreenConfig.getPixelAspectRatioE4()} (10000 = square)")
 
                     val announcedFrameRateType = when (announcedFps) {
@@ -139,7 +146,7 @@ internal class ServiceDiscoveryResponse(context: Context, audioConfig: AudioSess
                     mediaSinkServiceBuilder.addVideoConfigs(Control.Service.MediaSinkService.VideoConfiguration.newBuilder().apply {
                         codecResolution = negotiatedResolution
                         frameRate = announcedFrameRateType
-                        setDensity(densityDecision.announced)
+                        setDensity(announcedDensity)
                         setPixelAspectRatioE4(announcedPar)
                         setMarginWidth(phoneWidthMargin)
                         setMarginHeight(phoneHeightMargin)
@@ -154,9 +161,11 @@ internal class ServiceDiscoveryResponse(context: Context, audioConfig: AudioSess
                             primarySize.first, primarySize.second, phoneWidthMargin, phoneHeightMargin, fallback
                         )
                         HeadUnitScreenConfig.recordAnnouncedFallback(fallback, margins.width, margins.height)
-                        val fallbackDensity = com.andrerinas.openheadunit.utils.AnnouncedDensityPolicy.fallbackDensity(
-                            densityDecision.announced, primarySize.first, VideoFallbackPolicy.sizeOf(fallback).first
-                        )
+                        // Масштаб — к плотности запасного профиля, как она была бы без него (без двойного округления).
+                        val fallbackDensity = io.github.queryparams.overtakelink.AaScale.apply(scalePercent,
+                            com.andrerinas.openheadunit.utils.AnnouncedDensityPolicy.fallbackDensity(
+                                densityDecision.announced, primarySize.first, VideoFallbackPolicy.sizeOf(fallback).first
+                            ))
                         AppLog.i("[ServiceDiscovery] Offering a $fallback fallback, margins ${margins.width}x${margins.height}, density $fallbackDensity")
                         mediaSinkServiceBuilder.addVideoConfigs(Control.Service.MediaSinkService.VideoConfiguration.newBuilder().apply {
                             codecResolution = fallback

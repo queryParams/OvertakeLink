@@ -104,6 +104,10 @@
     <string name="ol_gap_video_720">720p — softer, lighter for the head unit</string>
     <string name="ol_gap_video_480">480p — fallback</string>
     <string name="ol_gap_video_hint">If the Android Auto screen flickers or tears, try 720p, then 480p. Applies the next time GAP Smart Tool connects; right away — “Stop” → “Turn on”.</string>
+    <string name="ol_aa_size_title">Android Auto scale</string>
+    <string name="ol_aa_size_default">100% — as before</string>
+    <string name="ol_aa_size_value">%1$d%%</string>
+    <string name="ol_aa_size_hint">Lower — smaller icons and text, more fits on the screen. One setting for GAP Smart Tool and the cable. Applies the next time it connects.</string>
 
     <string name="ol_save_log">Save log</string>
     <string name="ol_saved">Saved: %1$s</string>

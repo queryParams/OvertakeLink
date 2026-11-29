@@ -296,7 +296,8 @@ public final class GapService extends Service {
      */
     private String foreignNetwork(Socket sock) {
         if (sock.getInetAddress().isLoopbackAddress()) {
-            return "с самого телефона";
+            // Стенд: GAP из эмулятора приходит через adb forward — пускаем только в сборке для проверки (SIM_LINK).
+            return com.andrerinas.openheadunit.BuildConfig.SIM_LINK ? null : "с самого телефона";
         }
         try {
             // Адрес отправителя — один из адресов телефона (приложение на телефоне стучится в адрес раздачи).
